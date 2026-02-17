@@ -1,0 +1,3194 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROGNÓSTICO — Análises & Tips de Apostas</title>
+<meta name="description" content="Análises diárias, tips e pensamentos sobre apostas desportivas. Futebol, NBA e muito mais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0a0a0a;
+  --paper: #f4f1eb;
+  --paper-dark: #e8e3d9;
+  --accent: #c8393a;
+  --accent-warm: #e05a2b;
+  --gold: #c9a84c;
+  --muted: #7a7268;
+  --border: #d0c9bc;
+  --card-bg: #ffffff;
+  --column-width: 680px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ───────── NEWSPAPER TEXTURE ───────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ───────── MASTHEAD ───────── */
+.masthead {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0;
+  border-bottom: 4px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.masthead-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0 0.75rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.masthead-meta {
+  text-align: right;
+}
+
+.masthead-date {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.masthead-tagline {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--paper-dark);
+  margin-top: 2px;
+}
+
+.nav {
+  display: flex;
+  gap: 0;
+  padding: 0;
+}
+
+.nav a {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #aaa;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  transition: color 0.2s, background 0.2s;
+  border-right: 1px solid #1a1a1a;
+}
+
+.nav a:first-child { border-left: 1px solid #1a1a1a; }
+
+.nav a:hover, .nav a.active {
+  color: var(--paper);
+  background: var(--accent);
+}
+
+/* ───────── TICKER ───────── */
+.ticker-bar {
+  background: var(--accent);
+  color: white;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  overflow: hidden;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-label {
+  background: #8a1414;
+  padding: 0 1rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ticker-track {
+  display: flex;
+  animation: ticker 35s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-track span {
+  padding: 0 3rem;
+  opacity: 0.9;
+}
+
+.ticker-track span::before {
+  content: '◆ ';
+  font-size: 0.5rem;
+  vertical-align: middle;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ───────── HERO SECTION ───────── */
+.hero {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3rem 2rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.hero-divider {
+  border-right: 2px solid var(--border);
+  padding-right: 3rem;
+  margin-right: 3rem;
+}
+
+.hero-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-excerpt {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.hero-byline {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.byline-dot { color: var(--border); }
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 0.5rem;
+}
+
+.hero-cta:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.hero-cta svg { width: 14px; height: 14px; }
+
+/* ───────── FEATURED TIPS GRID ───────── */
+.tips-grid-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 2rem 2rem 3rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+}
+
+.section-link {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.section-link:hover { text-decoration: underline; }
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+}
+
+.tip-card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  position: relative;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.tip-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+.tip-sport-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: white;
+  background: var(--ink);
+  padding: 0.2rem 0.6rem;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.tip-sport-tag.futebol { background: #1a5c2a; }
+.tip-sport-tag.nba { background: #1a3a7c; }
+.tip-sport-tag.tennis { background: #7a4e0a; }
+.tip-sport-tag.multi { background: var(--accent); }
+
+.tip-match {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.tip-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 0.6rem 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.tip-pick-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tip-pick-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.tip-odd {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.tip-confidence {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.75rem;
+}
+
+.conf-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.conf-dot.active { background: var(--gold); }
+
+.tip-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.tip-footer {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tip-time {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.result-badge {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+}
+
+.result-badge.win { background: #e8f5e9; color: #2e7d32; }
+.result-badge.loss { background: #fce4ec; color: #c62828; }
+.result-badge.pending { background: #fff8e1; color: #f57f17; }
+
+/* ───────── MAIN CONTENT LAYOUT ───────── */
+.main-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 4rem;
+}
+
+/* ───────── ARTICLES ───────── */
+.articles-section {}
+
+.article-divider {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.article-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+}
+
+.article-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.article-card:hover { opacity: 0.8; }
+
+.article-card.featured {
+  grid-template-columns: 1fr;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2rem;
+  margin-bottom: 1.5px;
+}
+
+.article-card.featured .article-tag { color: var(--gold); }
+.article-card.featured .article-meta { color: #777; }
+.article-card.featured .article-excerpt { color: #bbb; }
+
+.article-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.article-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.article-card.featured .article-title { font-size: 2rem; }
+
+.article-excerpt {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 0.75rem;
+  font-weight: 300;
+}
+
+.article-meta {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.article-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  color: var(--border);
+  line-height: 1;
+  user-select: none;
+}
+
+/* ───────── ANALYSIS POST (EXPANDABLE) ───────── */
+.analysis-post {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5px;
+}
+
+.analysis-header {
+  padding: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background 0.2s;
+}
+
+.analysis-header:hover { background: var(--paper); }
+
+.analysis-header-left { flex: 1; }
+
+.analysis-toggle {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: var(--border);
+  flex-shrink: 0;
+  transition: transform 0.3s, color 0.2s;
+}
+
+.analysis-post.open .analysis-toggle {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+.analysis-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.analysis-post.open .analysis-body {
+  max-height: 2000px;
+}
+
+.analysis-content {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.analysis-content p {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.analysis-content p:last-child { margin-bottom: 0; }
+
+.stat-row {
+  display: flex;
+  gap: 1px;
+  background: var(--border);
+  margin: 1rem 0;
+}
+
+.stat-item {
+  flex: 1;
+  background: var(--paper);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.stat-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--ink);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ───────── SIDEBAR ───────── */
+.sidebar {}
+
+.sidebar-widget {
+  margin-bottom: 2.5rem;
+}
+
+.sidebar-header {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+/* Record widget */
+.record-box {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.5rem;
+}
+
+.record-period {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #777;
+  margin-bottom: 1rem;
+}
+
+.record-numbers {
+  display: flex;
+  gap: 1px;
+  background: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.record-item {
+  flex: 1;
+  background: var(--ink);
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.record-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  display: block;
+  line-height: 1;
+}
+
+.record-num.wins { color: #4caf50; }
+.record-num.losses { color: var(--accent); }
+.record-num.draws { color: var(--gold); }
+
+.record-lbl {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #555;
+  margin-top: 0.25rem;
+}
+
+.roi-bar {
+  background: #1a1a1a;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.roi-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--accent-warm));
+  border-radius: 3px;
+  width: 67%;
+  transition: width 1s ease;
+}
+
+.roi-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.68rem;
+  color: #777;
+}
+
+.roi-value {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Mini tips in sidebar */
+.mini-tip {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.mini-tip:hover { opacity: 0.7; }
+
+.mini-tip:last-child { border-bottom: none; }
+
+.mini-tip-odd {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 48px;
+  text-align: right;
+}
+
+.mini-tip-info {}
+
+.mini-tip-match {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+
+.mini-tip-pick {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* Newsletter */
+.newsletter-box {
+  background: var(--accent);
+  color: white;
+  padding: 1.5rem;
+}
+
+.newsletter-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.newsletter-desc {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.newsletter-input {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.newsletter-input::placeholder { color: rgba(255,255,255,0.6); }
+.newsletter-input:focus { border-color: white; }
+
+.newsletter-btn {
+  background: var(--ink);
+  color: white;
+  border: none;
+  padding: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s;
+}
+
+.newsletter-btn:hover { background: #222; }
+
+/* Monthly tracker */
+.tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.tracker-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 600;
+  cursor: default;
+  transition: transform 0.15s;
+}
+
+.tracker-day:hover { transform: scale(1.2); }
+
+.tracker-day.empty { background: transparent; }
+.tracker-day.win { background: #4caf50; color: white; }
+.tracker-day.loss { background: var(--accent); color: white; }
+.tracker-day.draw { background: var(--gold); color: white; }
+.tracker-day.pending { background: var(--paper-dark); color: var(--muted); }
+.tracker-day.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.tracker-legend {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.legend-dot {
+  width: 8px; height: 8px;
+}
+
+.legend-dot.win { background: #4caf50; }
+.legend-dot.loss { background: var(--accent); }
+.legend-dot.pending { background: var(--paper-dark); border: 1px solid var(--border); }
+
+/* ───────── QUOTE BAR ───────── */
+.quote-bar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3rem 2rem;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.quote-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  max-width: 700px;
+  margin: 0 auto 1rem;
+  line-height: 1.4;
+}
+
+.quote-source {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* ───────── FOOTER ───────── */
+footer {
+  background: #0d0d0d;
+  color: #555;
+  padding: 3rem 2rem 1.5rem;
+  margin-top: 4rem;
+}
+
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #1a1a1a;
+  margin-bottom: 1.5rem;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--paper);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo span { color: var(--accent); }
+
+.footer-desc {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: #444;
+}
+
+.footer-col-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.4rem;
+}
+
+.footer-links a {
+  font-size: 0.78rem;
+  color: #444;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--paper); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.disclaimer {
+  font-size: 0.62rem;
+  color: #333;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+/* ───────── FLOATING POST BUTTON ───────── */
+.fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--accent);
+  color: white;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(200,57,58,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 200;
+  border: none;
+  font-weight: 700;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(200,57,58,0.5);
+}
+
+/* ───────── POST MODAL ───────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--paper);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(20px);
+  transition: transform 0.3s;
+}
+
+.modal-overlay.open .modal {
+  transform: translateY(0);
+}
+
+.modal-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.modal-close:hover { color: var(--paper); }
+
+.modal-body { padding: 1.5rem; }
+
+.form-group { margin-bottom: 1.25rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--ink);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-submit {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.9rem 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.form-submit:hover { background: #a52e2f; }
+
+/* ───────── ANIMATIONS ───────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero, .tips-grid-section, .main-layout {
+  animation: fadeUp 0.6s ease both;
+}
+
+.tips-grid-section { animation-delay: 0.1s; }
+.main-layout { animation-delay: 0.2s; }
+
+/* ───────── FULL ARTICLE MODAL ───────── */
+.article-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 400;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  overflow-y: auto;
+  backdrop-filter: blur(4px);
+}
+
+.article-modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.article-modal {
+  background: var(--paper);
+  width: 100%;
+  max-width: 720px;
+  transform: translateY(24px);
+  transition: transform 0.35s ease;
+  margin: auto;
+}
+
+.article-modal-overlay.open .article-modal {
+  transform: translateY(0);
+}
+
+.article-modal-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2rem 2rem 1.5rem;
+  position: relative;
+}
+
+.article-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+  padding: 0.25rem;
+}
+
+.article-modal-close:hover { color: white; }
+
+.article-modal-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.article-modal-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+  color: white;
+}
+
+.article-modal-byline {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.article-modal-body {
+  padding: 2rem;
+}
+
+.article-modal-body h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  margin: 2rem 0 0.75rem;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding-left: 0.75rem;
+}
+
+.article-modal-body h2:first-child { margin-top: 0; }
+
+.article-modal-body p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.article-modal-body ul {
+  margin: 0.5rem 0 1rem 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.article-modal-body ul li {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #444;
+  padding: 0.3rem 0 0.3rem 1.5rem;
+  position: relative;
+  border-bottom: 1px dashed var(--border);
+}
+
+.article-modal-body ul li:last-child { border-bottom: none; }
+
+.article-modal-body ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  top: 0.35rem;
+}
+
+.article-opinion-box {
+  background: var(--paper-dark);
+  color: var(--ink);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border-left: 4px solid var(--gold);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.article-opinion-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.article-opinion-text {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #2a2a2a;
+}
+
+.article-tactics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin: 1rem 0;
+}
+
+.tactics-team {
+  background: white;
+  padding: 1.25rem;
+}
+
+.tactics-team-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.tactics-team-name.benfica { color: var(--accent); }
+.tactics-team-name.madrid { color: #1a1a7a; }
+
+.tactics-item {
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tactics-item:last-child { border-bottom: none; }
+.tactics-item::before { content: '◆'; font-size: 0.4rem; color: var(--border); flex-shrink: 0; }
+
+@media (max-width: 600px) {
+  .article-tactics-grid { grid-template-columns: 1fr; }
+  .article-modal-title { font-size: 1.5rem; }
+  .article-modal-body { padding: 1.25rem; }
+}
+
+/* ───────── RESPONSIVE ───────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-divider { border-right: none; padding-right: 0; margin-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2rem; }
+  .tips-grid { grid-template-columns: 1fr 1fr; }
+  .main-layout { grid-template-columns: 1fr; }
+  .sidebar { order: -1; }
+  .logo { font-size: 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .tips-grid { grid-template-columns: 1fr; }
+  .nav a { padding: 0.6rem 0.8rem; font-size: 0.62rem; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-number { display: none; }
+  .footer-top { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-title { font-size: 2rem; }
+}
+
+/* ───────── PREMIUM SECTION ───────── */
+.premium-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+.premium-banner {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0a00 50%, #0a0a0a 100%);
+  border: 1px solid var(--gold);
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-banner::before {
+  content: '★';
+  position: absolute;
+  right: -1rem;
+  top: -2rem;
+  font-size: 12rem;
+  color: rgba(201,168,76,0.04);
+  font-family: 'Bebas Neue', sans-serif;
+  pointer-events: none;
+}
+
+.premium-banner-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.premium-banner-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.premium-banner-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.premium-banner-desc {
+  color: #777;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  max-width: 500px;
+}
+
+.premium-price-box {
+  text-align: center;
+  border: 1px solid #2a2a2a;
+  padding: 1.5rem 2rem;
+  flex-shrink: 0;
+}
+
+.premium-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.premium-price-period {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.premium-cta-btn {
+  display: block;
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.2s, transform 0.15s;
+  width: 100%;
+  text-align: center;
+}
+
+.premium-cta-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.premium-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.premium-feature {
+  font-size: 0.65rem;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.premium-feature::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+/* Paywall / locked content */
+.paywall-section {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.premium-header-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 3px solid var(--gold);
+  border-bottom: 1px solid #d4b86030;
+  padding: 0.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.premium-section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.premium-section-title .lock-icon {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.premium-badge {
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Free content preview */
+.free-content {
+  margin-bottom: 3rem;
+}
+
+.free-header-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.free-badge {
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Game analysis cards FREE */
+.game-card {
+  background: white;
+  border: 1px solid var(--border);
+  margin-bottom: 1.5px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0;
+  overflow: hidden;
+}
+
+.game-card-accent {
+  width: 4px;
+  background: var(--border);
+}
+
+.game-card-accent.futebol { background: #1a5c2a; }
+.game-card-accent.nba { background: #1a3a7c; }
+
+.game-card-body { padding: 1rem 1.25rem; }
+
+.game-card-teams {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.game-card-lean {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.game-card-lean strong { color: var(--ink); }
+
+.game-card-time {
+  padding: 1rem;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.game-time-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.game-date-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* PREMIUM desk report cards */
+.desk-report {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2rem;
+  margin-bottom: 1.5px;
+  position: relative;
+}
+
+.desk-report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.desk-report-teams {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.desk-report-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.desk-report-type {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  flex-shrink: 0;
+}
+
+.desk-report-type.core { background: var(--gold); color: var(--ink); }
+.desk-report-type.tactical { background: var(--accent); color: white; }
+.desk-report-type.value { background: #1a5c2a; color: white; }
+
+.desk-report-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #1a1a1a;
+  margin-bottom: 1.5rem;
+}
+
+.desk-metric {
+  background: #111;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.desk-metric-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  display: block;
+  color: white;
+}
+
+.desk-metric-value.gold { color: var(--gold); }
+.desk-metric-value.green { color: #4caf50; }
+.desk-metric-value.red { color: var(--accent); }
+
+.desk-metric-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #444;
+  margin-top: 0.2rem;
+}
+
+.desk-pick-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1px;
+}
+
+.desk-pick-left {}
+
+.desk-pick-market {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777;
+  margin-bottom: 0.15rem;
+}
+
+.desk-pick-value {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+}
+
+.desk-pick-right {
+  text-align: right;
+}
+
+.desk-pick-odd {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.desk-pick-stake {
+  font-size: 0.65rem;
+  color: #555;
+  letter-spacing: 0.1em;
+}
+
+.desk-live-plan {
+  background: #0d2a0d;
+  border: 1px solid #1a4a1a;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.desk-live-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4caf50;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.desk-live-text {
+  font-size: 0.78rem;
+  color: #8bc34a;
+  line-height: 1.5;
+}
+
+/* Portfolio summary */
+.portfolio-box {
+  border: 1px solid var(--gold);
+  padding: 2rem;
+  background: white;
+  margin-top: 2rem;
+}
+
+.portfolio-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.portfolio-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.portfolio-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.82rem;
+}
+
+.portfolio-row:last-of-type { border-bottom: none; }
+
+.portfolio-label { color: var(--muted); }
+
+.portfolio-value {
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.portfolio-value.gold { color: var(--gold); }
+.portfolio-value.green { color: #2e7d32; }
+
+.exec-notes {
+  background: var(--paper-dark);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.exec-notes-title {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.exec-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  padding-left: 1rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.exec-note::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+
+/* Paywall overlay on locked content */
+.locked-content {
+  position: relative;
+}
+
+.locked-content.blurred .lock-body {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.paywall-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, rgba(244,241,235,0) 0%, rgba(244,241,235,0.97) 35%);
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+}
+
+.paywall-lock {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.paywall-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.paywall-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+.paywall-btn {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  padding: 0.85rem 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.2s;
+}
+
+.paywall-btn:hover { opacity: 0.85; }
+
+.paywall-already {
+  margin-top: 0.75rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.paywall-already a { color: var(--ink); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .premium-banner { grid-template-columns: 1fr; }
+  .desk-report-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .premium-banner { padding: 1.5rem; }
+  .desk-report-grid { grid-template-columns: repeat(2, 1fr); }
+  .game-card { grid-template-columns: auto 1fr; }
+  .game-card-time { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-top">
+      <a href="#" class="logo">PRO<span>GNÓSTICO</span></a>
+      <div class="masthead-meta">
+        <div class="masthead-date" id="current-date">Terça, 17 de Fevereiro de 2026</div>
+        <div class="masthead-tagline">Análises. Dados. Convicção.</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="active">Hoje</a>
+      <a href="#">Futebol</a>
+      <a href="#">NBA</a>
+      <a href="#">Multi-Apostas</a>
+      <a href="#premium-section" style="color:var(--gold);background:#111;">★ Premium</a>
+      <a href="#">Arquivo</a>
+      <a href="#">Sobre</a>
+    </nav>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">Live</div>
+  <div class="ticker-track" id="ticker">
+    <span>Galatasaray vs Juventus — 21:00 · Under 2.5 @ ≥1.70</span>
+    <span>BVB vs Atalanta — 21:00 · Over 2.5 @ ≥1.85 (Hedge)</span>
+    <span>Monaco vs PSG — 21:00 · Under 2.5 @ ≥1.75</span>
+    <span>Benfica vs Real Madrid — 21:00 · BTTS / Draw</span>
+    <span>Qarabag vs Newcastle — Amanhã 18:45 · Newcastle Win @ ≥1.45</span>
+    <span>Club Brugge vs Atlético — Amanhã 21:00 · Under 2.5 @ ≥1.65</span>
+    <span>Bodø/Glimt vs Inter — Amanhã 21:00 · Under 2.5 · Relvado Artificial</span>
+    <span>Portfolio Total: 6u · Perfil Conservador + Hedge Ofensivo</span>
+    <span>Galatasaray vs Juventus — 21:00 · Under 2.5 @ ≥1.70</span>
+    <span>BVB vs Atalanta — 21:00 · Over 2.5 @ ≥1.85 (Hedge)</span>
+    <span>Monaco vs PSG — 21:00 · Under 2.5 @ ≥1.75</span>
+    <span>Benfica vs Real Madrid — 21:00 · BTTS / Draw</span>
+    <span>Qarabag vs Newcastle — Amanhã 18:45 · Newcastle Win @ ≥1.45</span>
+    <span>Club Brugge vs Atlético — Amanhã 21:00 · Under 2.5 @ ≥1.65</span>
+    <span>Bodø/Glimt vs Inter — Amanhã 21:00 · Under 2.5 · Relvado Artificial</span>
+    <span>Portfolio Total: 6u · Perfil Conservador + Hedge Ofensivo</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-divider">
+    <div class="hero-label">Análise Principal · 17 Fev 2026</div>
+    <h1 class="hero-title">Benfica vs<br><em>Real Madrid</em><br>— Duelo Táctico, Não Espetáculo</h1>
+    <p class="hero-excerpt">O Estádio da Luz recebe uma noite europeia de alto risco. Não espero um jogo aberto e descontrolado — espero um duelo táctico, com momentos de intensidade alternados com fases de estudo e contenção. Em eliminatórias a duas mãos, quem marca primeiro altera tudo.</p>
+    <div class="hero-byline">
+      <span>Por S. Batalha</span>
+      <span class="byline-dot">·</span>
+      <span>17 Fev 2026</span>
+      <span class="byline-dot">·</span>
+      <span>6 min leitura</span>
+    </div>
+    <a href="#artigo-benfica-madrid" class="hero-cta" onclick="openFullArticle(); return false;">
+      Ler Análise Completa
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div>
+    <div class="hero-label">🟢 Free Tips de Hoje</div>
+    <div id="hero-tips">
+      <!-- Preenchido por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED TIPS GRID -->
+<section class="tips-grid-section">
+  <div class="section-header">
+    <span class="section-title">PICKS DO DIA</span>
+    <a href="#" class="section-link">Ver Todos →</a>
+  </div>
+
+  <div class="tips-grid" id="tips-grid">
+    <!-- Preenchido por JS -->
+  </div>
+</section>
+
+<!-- QUOTE BAR -->
+<div class="quote-bar">
+  <p class="quote-text">"Apostar não é adivinhar. É encontrar onde o mercado está errado."</p>
+  <span class="quote-source">— Filosofia do Blog</span>
+</div>
+
+<!-- ═══════════ PREMIUM SECTION ═══════════ -->
+<section class="premium-section" id="premium-section">
+
+  <!-- BANNER -->
+  <div class="premium-banner">
+    <div>
+      <div class="premium-banner-eyebrow">Acesso Exclusivo</div>
+      <div class="premium-banner-title">Betting Desk Report<br>— Execução com Edge Mensurável</div>
+      <p class="premium-banner-desc">Edge específico, fair price, stake sizing, análises aprofundadas e construção de portfolio. A diferença entre opinião fundamentada e execução profissional.</p>
+    </div>
+    <div class="premium-price-box">
+      <div class="premium-price">€29</div>
+      <div class="premium-price-period">por mês</div>
+      <button class="premium-cta-btn" onclick="unlockPremium()">Subscrever Agora</button>
+      <div class="premium-features">
+        <div class="premium-feature">Odds mínimas aceitáveis</div>
+        <div class="premium-feature">Fair price + edge %</div>
+        <div class="premium-feature">Stake sizing por pick</div>
+        <div class="premium-feature">Análises aprofundadas</div>
+        <div class="premium-feature">Portfolio semanal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE SECTION -->
+  <div class="free-content">
+    <div class="free-header-bar">
+      <span class="section-title">ANÁLISE FREE — Champions League First Legs</span>
+      <span class="free-badge">🟢 Grátis</span>
+    </div>
+
+    <div style="background:white;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.5rem;">
+      <div class="article-tag" style="margin-bottom:0.75rem;">📋 Contexto Tático</div>
+      <p style="font-family:'DM Serif Display',serif;font-size:1.3rem;line-height:1.3;margin-bottom:0.75rem;">Em eliminatórias a duas mãos, as primeiras mãos jogam diferente</p>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:0.75rem;">Sem regra dos golos fora, o foco muda completamente: a equipa visitante quer sair viva. A equipa da casa quer vantagem — mas sem se expor. Cartões e lesões pesam muito mais. O empate é frequentemente aceitável.</p>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;"><strong style="color:var(--ink)">Golden Thread:</strong> Historicamente, Under 2.5 Goals tem taxa elevada nas primeiras mãos porque ninguém quer matar a eliminatória cedo demais.</p>
+    </div>
+
+    <!-- Game cards FREE -->
+    <div style="margin-bottom:0.5rem;font-size:0.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:0.25rem 0;border-bottom:1px solid var(--border);">📅 17 de Fevereiro</div>
+
+    <div class="game-card">
+      <div class="game-card-accent futebol"></div>
+      <div class="game-card-body">
+        <div class="game-card-teams">Galatasaray vs Juventus</div>
+        <div class="game-card-lean">Lean: <strong>Under 2.5 Goals</strong> · Juventus Double Chance — bloco baixo, transições, gestão total fora de casa</div>
+      </div>
+      <div class="game-card-time"><span class="game-time-label">21:00</span><span class="game-date-label">17 Fev</span></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-accent futebol"></div>
+      <div class="game-card-body">
+        <div class="game-card-teams">Borussia Dortmund vs Atalanta</div>
+        <div class="game-card-lean">Lean: <strong>BTTS Yes</strong> · Over 2.5 Goals — exceção da ronda, duas equipas ofensivas com linhas altas</div>
+      </div>
+      <div class="game-card-time"><span class="game-time-label">21:00</span><span class="game-date-label">17 Fev</span></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-accent futebol"></div>
+      <div class="game-card-body">
+        <div class="game-card-teams">Monaco vs PSG</div>
+        <div class="game-card-lean">Lean: <strong>Under 2.5 Goals</strong> · PSG Win — jogo de gestão, Monaco não pode perder por dois</div>
+      </div>
+      <div class="game-card-time"><span class="game-time-label">21:00</span><span class="game-date-label">17 Fev</span></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-accent futebol"></div>
+      <div class="game-card-body">
+        <div class="game-card-teams">Benfica vs Real Madrid</div>
+        <div class="game-card-lean">Lean: <strong>BTTS Yes</strong> · Draw — ambiente forte na Luz, Madrid experiente, jogo equilibrado</div>
+      </div>
+      <div class="game-card-time"><span class="game-time-label">21:00</span><span class="game-date-label">17 Fev</span></div>
+    </div>
+
+    <div style="margin-bottom:0.5rem;margin-top:1.5rem;font-size:0.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:0.25rem 0;border-bottom:1px solid var(--border);">📅 18 de Fevereiro</div>
+
+    <div class="game-card">
+      <div class="game-card-accent futebol"></div>
+      <div class="game-card-body">
+        <div class="game-card-teams">Qarabag vs Newcastle</div>
+        <div class="game-card-lean">Lean: <strong>Newcastle Win</strong> · Under 2.5 — grande diferença de qualidade, Qarabag vai defender profundo</div>
+      </div>
+      <div class="game-card-time"><span class="game-time-label">18:45</span><span class="game-date-label">18 Fev</span></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-accent futebol"></div>
+      <div class="game-card-body">
+        <div class="game-card-teams">Club Brugge vs Atlético</div>
+        <div class="game-card-lean">Lean: <strong>Under 2.5</strong> · Atlético DC — Simeone fora = disciplina máxima, bloco compacto</div>
+      </div>
+      <div class="game-card-time"><span class="game-time-label">21:00</span><span class="game-date-label">18 Fev</span></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-accent futebol"></div>
+      <div class="game-card-body">
+        <div class="game-card-teams">Bodø/Glimt vs Inter</div>
+        <div class="game-card-lean">Lean: <strong>Under 2.5</strong> · Draw — condições difíceis, relvado artificial, frio extremo</div>
+      </div>
+      <div class="game-card-time"><span class="game-time-label">21:00</span><span class="game-date-label">18 Fev</span></div>
+    </div>
+  </div>
+
+  <!-- PREMIUM LOCKED SECTION -->
+  <div class="paywall-section">
+    <div class="premium-header-bar">
+      <span class="premium-section-title"><span class="lock-icon">★</span> BETTING DESK REPORT — PREMIUM</span>
+      <span class="premium-badge">🔒 Exclusivo</span>
+    </div>
+
+    <div class="locked-content blurred" id="premium-content">
+      <div class="lock-body">
+        <!-- MACRO ANGLE -->
+        <div style="background:white;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.5rem;">
+          <div style="font-size:0.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:0.5rem;">★ Macro Strategy</div>
+          <p style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:0.75rem;">First legs apresentam historicamente menor ritmo médio, menor xG combinado, maior frequência de Unders e menor variância.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)">
+            <div style="background:var(--paper);padding:.75rem;text-align:center"><span style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;display:block">4.25u</span><span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Core Unders</span></div>
+            <div style="background:var(--paper);padding:.75rem;text-align:center"><span style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;display:block">1.5u</span><span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Directional</span></div>
+            <div style="background:var(--paper);padding:.75rem;text-align:center"><span style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;display:block">0.25u</span><span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">High Variance</span></div>
+          </div>
+        </div>
+
+        <!-- PICK 1 -->
+        <div class="desk-report">
+          <div class="desk-report-header">
+            <div>
+              <div class="desk-report-teams">Galatasaray vs Juventus</div>
+              <div class="desk-report-tag">Champions League · 17 Fev · 21:00</div>
+            </div>
+            <span class="desk-report-type core">★ Core Play</span>
+          </div>
+          <div class="desk-report-grid">
+            <div class="desk-metric"><span class="desk-metric-value gold">64%</span><span class="desk-metric-label">Prob. Modelo</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.56</span><span class="desk-metric-label">Fair Odds</span></div>
+            <div class="desk-metric"><span class="desk-metric-value green">+12%</span><span class="desk-metric-label">Edge se 1.75</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.5u</span><span class="desk-metric-label">Stake</span></div>
+          </div>
+          <div class="desk-pick-row">
+            <div class="desk-pick-left">
+              <div class="desk-pick-market">Mercado</div>
+              <div class="desk-pick-value">Under 2.5 Goals</div>
+            </div>
+            <div class="desk-pick-right">
+              <div class="desk-pick-odd">≥1.70</div>
+              <div class="desk-pick-stake">Entrada mínima aceitável</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PICK 2 -->
+        <div class="desk-report">
+          <div class="desk-report-header">
+            <div>
+              <div class="desk-report-teams">Monaco vs PSG</div>
+              <div class="desk-report-tag">Champions League · 17 Fev · 21:00</div>
+            </div>
+            <span class="desk-report-type core">★ Core Play</span>
+          </div>
+          <div class="desk-report-grid">
+            <div class="desk-metric"><span class="desk-metric-value gold">61%</span><span class="desk-metric-label">Prob. Modelo</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.64</span><span class="desk-metric-label">Fair Odds</span></div>
+            <div class="desk-metric"><span class="desk-metric-value green">+7%</span><span class="desk-metric-label">Edge se 1.75</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.25u</span><span class="desk-metric-label">Stake</span></div>
+          </div>
+          <div class="desk-pick-row">
+            <div class="desk-pick-left"><div class="desk-pick-market">Pick Principal</div><div class="desk-pick-value">Under 2.5 Goals</div></div>
+            <div class="desk-pick-right"><div class="desk-pick-odd">≥1.75</div><div class="desk-pick-stake">Entrada mínima</div></div>
+          </div>
+          <div class="desk-pick-row" style="margin-top:1px;">
+            <div class="desk-pick-left"><div class="desk-pick-market">Pick Agressivo</div><div class="desk-pick-value">PSG Win to Nil</div></div>
+            <div class="desk-pick-right"><div class="desk-pick-odd">≥2.60</div><div class="desk-pick-stake">0.5u · Fair 2.32</div></div>
+          </div>
+        </div>
+
+        <!-- PICK 3 -->
+        <div class="desk-report">
+          <div class="desk-report-header">
+            <div>
+              <div class="desk-report-teams">Club Brugge vs Atlético Madrid</div>
+              <div class="desk-report-tag">Champions League · 18 Fev · 21:00</div>
+            </div>
+            <span class="desk-report-type core">★ Core Play</span>
+          </div>
+          <div class="desk-report-grid">
+            <div class="desk-metric"><span class="desk-metric-value gold">66%</span><span class="desk-metric-label">Prob. Modelo</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.52</span><span class="desk-metric-label">Fair Odds</span></div>
+            <div class="desk-metric"><span class="desk-metric-value green">+8%</span><span class="desk-metric-label">Edge se 1.65</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.5u</span><span class="desk-metric-label">Stake</span></div>
+          </div>
+          <div class="desk-pick-row">
+            <div class="desk-pick-left"><div class="desk-pick-market">Mercado</div><div class="desk-pick-value">Under 2.5 Goals</div></div>
+            <div class="desk-pick-right"><div class="desk-pick-odd">≥1.65</div><div class="desk-pick-stake">Baixa variância · Perfil institucional</div></div>
+          </div>
+        </div>
+
+        <!-- PICK 4 TACTICAL -->
+        <div class="desk-report">
+          <div class="desk-report-header">
+            <div>
+              <div class="desk-report-teams">BVB vs Atalanta</div>
+              <div class="desk-report-tag">Champions League · 17 Fev · 21:00 — Hedge ofensivo</div>
+            </div>
+            <span class="desk-report-type tactical">⚡ Tactical</span>
+          </div>
+          <div class="desk-report-grid">
+            <div class="desk-metric"><span class="desk-metric-value gold">58%</span><span class="desk-metric-label">Prob. Modelo</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.72</span><span class="desk-metric-label">Fair Odds</span></div>
+            <div class="desk-metric"><span class="desk-metric-value green">+7%</span><span class="desk-metric-label">Edge se 1.85</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">0.75u</span><span class="desk-metric-label">Stake</span></div>
+          </div>
+          <div class="desk-pick-row">
+            <div class="desk-pick-left"><div class="desk-pick-market">Mercado</div><div class="desk-pick-value">Over 2.5 Goals</div></div>
+            <div class="desk-pick-right"><div class="desk-pick-odd">≥1.85</div><div class="desk-pick-stake">Hedge contra excesso de Unders</div></div>
+          </div>
+        </div>
+
+        <!-- PICK 5 VALUE -->
+        <div class="desk-report">
+          <div class="desk-report-header">
+            <div>
+              <div class="desk-report-teams">Qarabag vs Newcastle</div>
+              <div class="desk-report-tag">Champions League · 18 Fev · 18:45</div>
+            </div>
+            <span class="desk-report-type value">✓ Value</span>
+          </div>
+          <div class="desk-report-grid">
+            <div class="desk-metric"><span class="desk-metric-value gold">74%</span><span class="desk-metric-label">Prob. Modelo</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">1.35</span><span class="desk-metric-label">Fair Odds</span></div>
+            <div class="desk-metric"><span class="desk-metric-value green">Baixa</span><span class="desk-metric-label">Variância</span></div>
+            <div class="desk-metric"><span class="desk-metric-value">0.75u</span><span class="desk-metric-label">Stake</span></div>
+          </div>
+          <div class="desk-pick-row">
+            <div class="desk-pick-left"><div class="desk-pick-market">Mercado</div><div class="desk-pick-value">Newcastle Win</div></div>
+            <div class="desk-pick-right"><div class="desk-pick-odd">≥1.45</div><div class="desk-pick-stake">Entrada aceitável mínima</div></div>
+          </div>
+        </div>
+
+        <!-- PICK 6 HIGH VAR -->
+        <div class="desk-report" style="background:#0d1a0d;border:1px solid #1a3a1a;">
+          <div class="desk-report-header" style="border-bottom-color:#1a3a1a;">
+            <div>
+              <div class="desk-report-teams">Bodø/Glimt vs Inter</div>
+              <div class="desk-report-tag">Champions League · 18 Fev · 21:00 — High Variance</div>
+            </div>
+            <span class="desk-report-type" style="background:#1a3a1a;color:#8bc34a;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:.2rem .6rem;">🎲 Upset</span>
+          </div>
+          <div class="desk-report-grid" style="background:#0a1a0a;">
+            <div class="desk-metric" style="background:#0d1a0d;"><span class="desk-metric-value" style="color:#8bc34a;">41%</span><span class="desk-metric-label">Prob. Modelo</span></div>
+            <div class="desk-metric" style="background:#0d1a0d;"><span class="desk-metric-value">2.43</span><span class="desk-metric-label">Fair Odds</span></div>
+            <div class="desk-metric" style="background:#0d1a0d;"><span class="desk-metric-value green">+11%</span><span class="desk-metric-label">Edge se 2.70</span></div>
+            <div class="desk-metric" style="background:#0d1a0d;"><span class="desk-metric-value">0.25u</span><span class="desk-metric-label">Stake Mínimo</span></div>
+          </div>
+          <div class="desk-pick-row" style="background:#0a1a0a;">
+            <div class="desk-pick-left"><div class="desk-pick-market">Mercado</div><div class="desk-pick-value">Bodø Double Chance</div></div>
+            <div class="desk-pick-right"><div class="desk-pick-odd" style="color:#8bc34a;">≥2.70</div><div class="desk-pick-stake">High variance value shot · Stake mínimo</div></div>
+          </div>
+        </div>
+
+        <!-- PORTFOLIO -->
+        <div class="portfolio-box">
+          <div class="portfolio-title">📊 Portfolio Structure</div>
+          <div class="portfolio-row"><span class="portfolio-label">Core Unders (3 jogos)</span><span class="portfolio-value gold">4.25u</span></div>
+          <div class="portfolio-row"><span class="portfolio-label">Directional Exposure (Newcastle + BVB Over)</span><span class="portfolio-value">1.5u</span></div>
+          <div class="portfolio-row"><span class="portfolio-label">High Variance (Bodø DC)</span><span class="portfolio-value">0.25u</span></div>
+          <div class="portfolio-row" style="border-top:2px solid var(--ink);padding-top:.75rem;margin-top:.5rem;"><span class="portfolio-label" style="font-weight:700;color:var(--ink)">Total Exposição</span><span class="portfolio-value gold">6u</span></div>
+          <div class="portfolio-row"><span class="portfolio-label">Risco Global</span><span class="portfolio-value green">Moderado</span></div>
+          <div class="portfolio-row"><span class="portfolio-label">Perfil</span><span class="portfolio-value">Conservador + Hedge Ofensivo</span></div>
+
+          <div class="exec-notes">
+            <div class="exec-notes-title">🔑 Execution Notes</div>
+            <div class="exec-note">Evitar entradas se mercado esmagar Under abaixo do fair price</div>
+            <div class="exec-note">Não acumular múltiplos Unders em bilhete único — correla negativamente</div>
+            <div class="exec-note">Primeiras mãos raramente explodem cedo — paciência nos primeiros 15'</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYWALL OVERLAY -->
+      <div class="paywall-overlay" id="paywall-overlay">
+        <div class="paywall-lock">🔒</div>
+        <div class="paywall-title">Conteúdo Premium</div>
+        <p class="paywall-desc">Fair price, edge %, stake sizing, análises aprofundadas e portfolio completo. A diferença entre saber o que jogar e saber como jogar.</p>
+        <button class="paywall-btn" onclick="unlockPremium()">Subscrever · €29/mês →</button>
+        <div class="paywall-already">Já és subscritor? <a onclick="unlockDemo()">Entrar aqui</a></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- ARTIGOS / ANÁLISES -->
+  <main class="articles-section">
+    <div class="article-divider">
+      <span class="article-label">ANÁLISES RECENTES</span>
+      <a href="#" class="section-link">Arquivo →</a>
+    </div>
+
+    <!-- ARTIGO PRINCIPAL: Benfica vs Real Madrid -->
+    <div id="artigo-benfica-madrid" class="article-card featured" style="cursor:pointer;" onclick="openFullArticle()">
+      <div class="article-tag">⚽ Champions League · Play-off · Primeira Mão</div>
+      <div class="article-title">Benfica vs Real Madrid — Duelo Táctico, Não Espetáculo</div>
+      <p class="article-excerpt">O Estádio da Luz recebe uma noite europeia de alto risco. Sem a regra dos golos fora, a gestão emocional e tática torna-se ainda mais relevante. O Benfica precisa de ambição, mas não pode cair na ansiedade. O Real Madrid aceita o pragmatismo — porque sabe que a eliminatória decide-se em 180 minutos.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1rem;">
+        <div class="article-meta">Por S. Batalha · 17 Fev 2026 · 6 min leitura</div>
+        <span style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;">Ler análise completa →</span>
+      </div>
+    </div>
+    <div class="analysis-post" onclick="toggleAnalysis(this)">
+      <div class="analysis-header">
+        <div class="analysis-header-left">
+          <div class="article-tag">⚽ Champions League · First Leg Logic</div>
+          <div class="article-title" style="font-family:'DM Serif Display',serif;font-size:1.3rem;line-height:1.2;">Galatasaray vs Juventus — Gestão Italiana Fora de Casa</div>
+          <div class="article-meta" style="margin-top:0.5rem;">17 Fev 2026 · 21:00</div>
+        </div>
+        <div class="analysis-toggle">+</div>
+      </div>
+      <div class="analysis-body">
+        <div class="analysis-content">
+          <p>Juventus são mestres da gestão fora de casa. Espera-se bloco baixo, jogo controlado e transições cirúrgicas. Em primeiras mãos de eliminatória, a Juve raramente se expõe — preferem sair vivos e decidir em Turim.</p>
+          <p>O mercado de Under 2.5 reflete bem este perfil. Historicamente, jogos com a Juve como visitante em fase eliminatória têm frequência elevada de Under — ninguém quer matar a eliminatória no primeiro jogo.</p>
+          <p><strong>Lean: Under 2.5 Goals · Juventus Double Chance</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-post" onclick="toggleAnalysis(this)">
+      <div class="analysis-header">
+        <div class="analysis-header-left">
+          <div class="article-tag">⚽ Champions League · Exceção da Ronda</div>
+          <div class="article-title" style="font-family:'DM Serif Display',serif;font-size:1.3rem;line-height:1.2;">BVB vs Atalanta — O Único Jogo Onde Espero Golos</div>
+          <div class="article-meta" style="margin-top:0.5rem;">17 Fev 2026 · 21:00</div>
+        </div>
+        <div class="analysis-toggle">+</div>
+      </div>
+      <div class="analysis-body">
+        <div class="analysis-content">
+          <div class="stat-row">
+            <div class="stat-item"><span class="stat-value">58%</span><span class="stat-label">Prob. Over</span></div>
+            <div class="stat-item"><span class="stat-value">Altas</span><span class="stat-label">Linhas Defesas</span></div>
+            <div class="stat-item"><span class="stat-value">2+</span><span class="stat-label">xG médio</span></div>
+            <div class="stat-item"><span class="stat-value">Hedge</span><span class="stat-label">Função no Port.</span></div>
+          </div>
+          <p>Exceção da ronda. Duas equipas com ADN ofensivo, linhas altas e intensidade máxima desde o apito inicial. Tanto o BVB como a Atalanta têm dificuldade em jogar "fechados" — não é o DNA de nenhuma delas.</p>
+          <p>Este jogo serve também de hedge no portfolio — enquanto os outros são maioritariamente Unders, o BVB vs Atalanta equilibra a exposição global e captura o cenário de ritmo alto.</p>
+          <p><strong>Lean: BTTS Yes · Over 2.5 Goals</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-post" onclick="toggleAnalysis(this)">
+      <div class="analysis-header">
+        <div class="analysis-header-left">
+          <div class="article-tag">⚽ Champions League · Benfica na Luz</div>
+          <div class="article-title" style="font-family:'DM Serif Display',serif;font-size:1.3rem;line-height:1.2;">Benfica vs Real Madrid — Ambiente vs Experiência</div>
+          <div class="article-meta" style="margin-top:0.5rem;">17 Fev 2026 · 21:00</div>
+        </div>
+        <div class="analysis-toggle">+</div>
+      </div>
+      <div class="analysis-body">
+        <div class="analysis-content">
+          <p>O ambiente na Luz vai ser brutal — mas o Real Madrid é a equipa mais experiente do mundo neste formato. Já viram tudo. Raramente entram em pânico, raramente se expõem em primeiras mãos fora de casa.</p>
+          <p>Jogo equilibrado, com ambas as equipas a quererem marcar mas sem abrir linhas desnecessariamente. BTTS é apelativo dado o ataque do Benfica em casa, mas o empate também tem lógica — ninguém quer perder no primeiro ato.</p>
+          <p><strong>Lean: BTTS Yes · Draw</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-post" onclick="toggleAnalysis(this)">
+      <div class="analysis-header">
+        <div class="analysis-header-left">
+          <div class="article-tag">⚽ Champions League · Simeone Away</div>
+          <div class="article-title" style="font-family:'DM Serif Display',serif;font-size:1.3rem;line-height:1.2;">Club Brugge vs Atlético — Simeone Fora = Disciplina Total</div>
+          <div class="article-meta" style="margin-top:0.5rem;">18 Fev 2026 · 21:00</div>
+        </div>
+        <div class="analysis-toggle">+</div>
+      </div>
+      <div class="analysis-body">
+        <div class="analysis-content">
+          <p>Atletico Madrid de Simeone fora de casa é uma das melhores estruturas defensivas do mundo. Bloco baixo, compacto, difícil de penetrar. O Club Brugge terá dificuldade em criar ocasiões de qualidade suficiente para marcar dois golos.</p>
+          <p>Perfil ideal para Under 2.5: baixa variância, modelo com 66% de probabilidade, e fair odds a 1.52 com entrada aceitável a ≥1.65. Jogo com características muito similares a outros Under core de primeiras mãos.</p>
+          <p><strong>Lean: Under 2.5 Goals · Atlético Double Chance</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-post" onclick="toggleAnalysis(this)">
+      <div class="analysis-header">
+        <div class="analysis-header-left">
+          <div class="article-tag">⚽ Champions League · Condições Extremas</div>
+          <div class="article-title" style="font-family:'DM Serif Display',serif;font-size:1.3rem;line-height:1.2;">Bodø/Glimt vs Inter — Relvado Artificial, Frio Extremo</div>
+          <div class="article-meta" style="margin-top:0.5rem;">18 Fev 2026 · 21:00</div>
+        </div>
+        <div class="analysis-toggle">+</div>
+      </div>
+      <div class="analysis-body">
+        <div class="analysis-content">
+          <p>Condições difíceis no norte da Noruega: relvado artificial, temperatura negativa, contexto de eliminatória. O Inter vai gerir — não precisam de arriscar, têm qualidade suficiente para decidir em casa.</p>
+          <p>O Bodø oferece uma exposição de upset interessante a odds elevadas — Double Chance com fair price a 2.43 e entrada aceitável a ≥2.70. Stake mínimo, exposição moderada. Primeiras mãos raramente explodem cedo neste contexto.</p>
+          <p><strong>Lean: Under 2.5 Goals · Draw · Bodø DC (value shot 0.25u)</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARTIGO NBA: All-Star Game -->
+    <div class="article-card" style="cursor:pointer;border-left:3px solid #1a3a7c;" onclick="openArticle('nba-allstar')">
+      <div>
+        <div class="article-tag">🏀 NBA · Editorial</div>
+        <div class="article-title">Porque o All-Star Game Não É um Jogo para Apostar com Estrutura</div>
+        <p class="article-excerpt">Todos os anos acontece o mesmo — as casas publicam linhas como se fosse um jogo normal. Mas há um problema estrutural que destrói quase todos os modelos de aposta baseados em dados.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.5rem;">
+          <div class="article-meta">Por S. Batalha · 17 Fev 2026 · 7 min leitura</div>
+          <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;">Ler →</span>
+        </div>
+      </div>
+      <div class="article-number" style="color:#1a3a7c30;">04</div>
+    </div>
+
+    <!-- Artigo standard -->
+    <div class="article-divider" style="margin-top:3rem;">
+      <span class="article-label">PENSAMENTOS &amp; CONTEXTO</span>
+    </div>
+
+    <div class="article-card featured">
+      <div class="article-tag">Editorial · S. Batalha</div>
+      <div class="article-title">Por que Razão 90% dos Apostadores Perdem — e Como Pensar Diferente</div>
+      <p class="article-excerpt">Não é falta de conhecimento. É gestão de bankroll, viés cognitivo, e apostar em mercados que não dominamos. A diferença entre opinião fundamentada e execução com edge mensurável.</p>
+      <div class="article-meta">17 Fev 2026 · 8 min leitura</div>
+    </div>
+
+    <div class="article-card" style="cursor:pointer;" onclick="openArticle('twolegged')">
+      <div>
+        <div class="article-tag">🧠 Estratégia · Free</div>
+        <div class="article-title">Two-Legged Logic: Porque as Primeiras Mãos São Mercados Únicos</div>
+        <p class="article-excerpt">Sem regra dos golos fora, o foco muda completamente. A equipa visitante quer sair viva — não vencer. Perceber isto é metade da vantagem.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.5rem;">
+          <div class="article-meta">17 Fev 2026 · 5 min</div>
+          <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;">Ler →</span>
+        </div>
+      </div>
+      <div class="article-number">01</div>
+    </div>
+
+    <div class="article-card" style="cursor:pointer;" onclick="openArticle('carteira')">
+      <div>
+        <div class="article-tag">📊 Portfolio · Free</div>
+        <div class="article-title">Construção de Carteira: Core, Hedge e Upset Exposure</div>
+        <p class="article-excerpt">Free diz lista de picks. Premium diz estrutura. Aprende a pensar em correlação global antes de apostares cada jogo individualmente.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.5rem;">
+          <div class="article-meta">16 Fev 2026 · 6 min</div>
+          <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;">Ler →</span>
+        </div>
+      </div>
+      <div class="article-number">02</div>
+    </div>
+
+    <div class="article-card" style="cursor:pointer;" onclick="openArticle('fairprice')">
+      <div>
+        <div class="article-tag">📐 Modelo · Free</div>
+        <div class="article-title">Fair Price vs Mercado — Como Medir o Edge Real</div>
+        <p class="article-excerpt">A diferença entre o que o mercado diz e o que o modelo interno calcula é onde está o dinheiro. Aprende a calcular e a agir.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.5rem;">
+          <div class="article-meta">15 Fev 2026 · 4 min</div>
+          <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;">Ler →</span>
+        </div>
+      </div>
+      <div class="article-number">03</div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Record -->
+    <div class="sidebar-widget">
+      <div class="sidebar-header">RECORD DO MÊS</div>
+      <div class="record-box">
+        <div class="record-period">Fevereiro 2026</div>
+        <div class="record-numbers">
+          <div class="record-item">
+            <span class="record-num wins">18</span>
+            <span class="record-lbl">Vitórias</span>
+          </div>
+          <div class="record-item">
+            <span class="record-num losses">6</span>
+            <span class="record-lbl">Derrotas</span>
+          </div>
+          <div class="record-item">
+            <span class="record-num draws" style="font-size:1.8rem;">+22%</span>
+            <span class="record-lbl">ROI</span>
+          </div>
+        </div>
+        <div class="roi-bar"><div class="roi-fill" id="roi-fill"></div></div>
+        <div class="roi-label">
+          <span>Bankroll Atual</span>
+          <span class="roi-value">+22.4u</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracker -->
+    <div class="sidebar-widget">
+      <div class="sidebar-header">CALENDÁRIO FEV</div>
+      <div class="tracker-grid" id="tracker-grid"></div>
+      <div class="tracker-legend">
+        <div class="legend-item"><div class="legend-dot win"></div> Ganhou</div>
+        <div class="legend-item"><div class="legend-dot loss"></div> Perdeu</div>
+        <div class="legend-item"><div class="legend-dot pending"></div> A decorrer</div>
+      </div>
+    </div>
+
+    <!-- Mini tips -->
+    <div class="sidebar-widget">
+      <div class="sidebar-header">PRÓXIMOS JOGOS</div>
+      <div id="upcoming-tips"></div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="sidebar-widget">
+      <div class="sidebar-header">NOTIFICAÇÕES</div>
+      <div class="newsletter-box">
+        <div class="newsletter-title">Tips direto para ti</div>
+        <p class="newsletter-desc">Recebe as análises e picks diários antes de mais ninguém.</p>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="o.teu@email.com">
+          <button class="newsletter-btn">Subscrever →</button>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">PRO<span>GNÓSTICO</span></div>
+        <p class="footer-desc">Análises desportivas independentes, tips fundamentadas em dados e pensamento crítico sobre apostas. Este blog é para entretenimento e educação — aposta sempre com responsabilidade.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navegação</div>
+        <ul class="footer-links">
+          <li><a href="#">Análises do Dia</a></li>
+          <li><a href="#">Futebol</a></li>
+          <li><a href="#">NBA</a></li>
+          <li><a href="#">Multi-Apostas</a></li>
+          <li><a href="#">Arquivo</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Blog</div>
+        <ul class="footer-links">
+          <li><a href="#">Sobre</a></li>
+          <li><a href="#">Metodologia</a></li>
+          <li><a href="#">Record Histórico</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Prognóstico · Todos os direitos reservados</span>
+      <p class="disclaimer">⚠️ As apostas desportivas implicam risco. Nunca apostes mais do que podes perder. +18 apenas. Se precisares de ajuda: <strong>jogo-responsavel.pt</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- FULL ARTICLE MODAL: Benfica vs Real Madrid -->
+<div class="article-modal-overlay" id="article-modal" onclick="closeArticleOutside(event)">
+  <div class="article-modal">
+    <div class="article-modal-header">
+      <button class="article-modal-close" onclick="closeFullArticle()">✕</button>
+      <div class="article-modal-tag">⚽ Champions League · Play-off · Primeira Mão · 17 Fev 2026</div>
+      <div class="article-modal-title">Benfica vs Real Madrid<br>— Análise e Opinião</div>
+      <div class="article-modal-byline">
+        <span>Por S. Batalha</span>
+        <span>·</span>
+        <span>17 Fev 2026</span>
+        <span>·</span>
+        <span>6 min leitura</span>
+      </div>
+    </div>
+    <div class="article-modal-body">
+
+      <p>O Estádio da Luz volta a receber uma noite europeia de alto risco. Benfica e Real Madrid defrontam-se na primeira mão do play-off de acesso à fase final da Liga dos Campeões, num confronto que mistura história, orgulho e estratégia.</p>
+      <p>Não é apenas mais um jogo. É uma eliminatória a duas mãos — e isso altera completamente a forma como as equipas abordam os primeiros 90 minutos.</p>
+
+      <h2>O contexto da eliminatória</h2>
+      <p>Sem a regra dos golos fora, a gestão emocional e táctica torna-se ainda mais relevante. O Benfica, a jogar em casa, sabe que precisa de construir vantagem, mas sem se expor em excesso. O Real Madrid, experiente em noites europeias, aceita perfeitamente sair de Lisboa com um empate ou até com uma derrota mínima.</p>
+      <p>Primeiras mãos tendem a ser mais calculadas do que explosivas. O risco é medido ao detalhe.</p>
+
+      <h2>Histórico recente e dados relevantes</h2>
+      <p>O histórico europeu entre Benfica e Real Madrid favorece os espanhóis ao longo das décadas, mas nos confrontos mais recentes o equilíbrio tem sido maior do que muitos admitem.</p>
+      <ul>
+        <li>O Real Madrid apresenta, em média, maior percentagem de posse e mais remates por jogo na competição</li>
+        <li>O Benfica tem sido forte em casa na Europa, com intensidade alta e pressão inicial agressiva</li>
+        <li>Em jogos de primeira mão de eliminatórias, a média de golos costuma ser inferior à de fases de grupos</li>
+      </ul>
+      <p>Estes dados sugerem um jogo controlado, mais estratégico do que caótico.</p>
+
+      <h2>Lesões e ausências</h2>
+      <p>As ausências podem ter impacto significativo. Do lado do Benfica, eventuais limitações no meio-campo podem reduzir a capacidade de pressão constante durante 90 minutos. No Real Madrid, a ausência de jogadores influentes no sector intermédio ou defensivo pode obrigar a reajustes na organização, sobretudo na transição defensiva.</p>
+      <p>Em eliminatórias, não é apenas quem joga — é também quem não está disponível.</p>
+
+      <h2>A narrativa Mourinho</h2>
+      <p>Tem circulado especulação sobre uma eventual mudança de José Mourinho para o Real Madrid no futuro. Embora nada esteja confirmado, este tipo de narrativa mediática alimenta o ambiente da eliminatória. Mourinho conhece profundamente o Real Madrid — a estrutura, a mentalidade competitiva e o peso da camisola. Mesmo que não esteja directamente envolvido nesta partida, o seu nome surge sempre que o clube espanhol atravessa momentos de instabilidade.</p>
+      <p>Essas histórias paralelas fazem parte do teatro europeu — mas dentro de campo contam apenas decisões tácticas e eficácia.</p>
+
+      <h2>Leitura táctica provável</h2>
+      <div class="article-tactics-grid">
+        <div class="tactics-team">
+          <div class="tactics-team-name benfica">Benfica</div>
+          <div class="tactics-item">Pressão inicial forte</div>
+          <div class="tactics-item">Laterais projetados</div>
+          <div class="tactics-item">Ritmo alto nos primeiros 20 min</div>
+          <div class="tactics-item">Tentativa de impor ambiente e intensidade</div>
+        </div>
+        <div class="tactics-team">
+          <div class="tactics-team-name madrid">Real Madrid</div>
+          <div class="tactics-item">Organização defensiva sólida</div>
+          <div class="tactics-item">Transições rápidas</div>
+          <div class="tactics-item">Gestão do ritmo</div>
+          <div class="tactics-item">Experiência em controlar momentos de pressão</div>
+        </div>
+      </div>
+      <p>O ponto-chave será perceber quem marca primeiro. Num jogo a duas mãos, o primeiro golo altera completamente o plano estratégico.</p>
+
+      <h2>O factor emocional</h2>
+      <p>O Benfica joga perante um estádio cheio, num ambiente tradicionalmente intenso. Isso pode empurrar a equipa para um início forte. O Real Madrid, por outro lado, é provavelmente a equipa europeia mais confortável sob pressão. A experiência acumulada em eliminatórias pesa.</p>
+      <p>A diferença pode não estar na qualidade técnica, mas na capacidade de manter disciplina emocional.</p>
+
+      <div class="article-opinion-box">
+        <div class="article-opinion-label">★ Opinião — S. Batalha</div>
+        <p class="article-opinion-text">Não espero um jogo aberto e descontrolado. Espero um duelo táctico, com momentos de intensidade alternados com fases de estudo e contenção. O Benfica precisa de ambição, mas não pode cair na ansiedade. O Real Madrid aceita o pragmatismo — porque sabe que a eliminatória decide-se em 180 minutos. Se houver vantagem mínima para alguém, dificilmente será por mais do que um golo.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FULL ARTICLE MODAL: NBA All-Star Game -->
+<div class="article-modal-overlay" id="article-modal-nba-allstar" onclick="closeArticleOutside2(event)">
+  <div class="article-modal">
+    <div class="article-modal-header" style="background:#0d1a3a;">
+      <button class="article-modal-close" onclick="closeArticle('nba-allstar')">✕</button>
+      <div class="article-modal-tag">🏀 NBA · Editorial · 17 Fev 2026</div>
+      <div class="article-modal-title">Porque o All-Star Game Não É um Jogo para Apostar com Estrutura</div>
+      <div class="article-modal-byline">
+        <span>Por S. Batalha</span>
+        <span>·</span>
+        <span>17 Fev 2026</span>
+        <span>·</span>
+        <span>7 min leitura</span>
+      </div>
+    </div>
+    <div class="article-modal-body">
+
+      <p>Todos os anos acontece o mesmo. Chega o All-Star Game, as casas de apostas publicam linhas como se fosse um jogo competitivo normal, e muita gente olha para aquilo como "valor fácil".</p>
+      <p>Mas há um problema estrutural. O All-Star Game não é um jogo competitivo tradicional. E isso destrói quase todos os modelos de aposta baseados em estrutura.</p>
+
+      <h2>1. Não existe motivação competitiva estável</h2>
+      <p>Num jogo regular tens objetivo claro (vitória), impacto na classificação, pressão do calendário e ajustes táticos reais. No All-Star Game tens espetáculo.</p>
+      <p>Os jogadores não estão a lutar por pontos. Não estão a defender posições na tabela. Não estão a gerir fadiga com vista ao próximo jogo. A intensidade é artificial — e varia de ano para ano. Sem motivação consistente, não existe base estatística sólida.</p>
+
+      <h2>2. Defesa simbólica = variância extrema</h2>
+      <p>Historicamente, o All-Star Game apresenta ritmo elevadíssimo, défices defensivos óbvios e pontuações absurdamente altas. Mas atenção: isso não significa previsibilidade.</p>
+      <p>A linha pode abrir nos 360 pontos totais. Num ano termina 397-384. Noutro ano decide-se mudar regras a meio do formato. As regras já mudaram várias vezes — formato de equipas, sistema de pontuação, final à "Elam Ending". Quando o formato muda, os dados históricos deixam de ser comparáveis. Modelos baseados em médias antigas tornam-se ruído.</p>
+
+      <h2>3. Rotação imprevisível</h2>
+      <p>Num jogo normal sabes os minutos médios, o uso ofensivo e os padrões de substituição. No All-Star um jogador pode decidir não forçar, outro quer ganhar o MVP, alguém pode lesionar-se ligeiramente e sair cedo, o treinador pode rodar por razões simbólicas. Não há padrão estável de minutos. E sem previsibilidade de minutos, não há previsibilidade de produção estatística.</p>
+
+      <h2>4. Incentivos individuais distorcem o mercado</h2>
+      <p>O All-Star MVP cria distorção. Alguns jogadores entram para fazer show, forçar lançamentos, procurar números. Outros entram apenas para participar e evitar lesões. Não existe comportamento homogéneo. E quando o comportamento humano é imprevisível, o mercado reage tarde.</p>
+
+      <h2>5. O mercado sabe que é imprevisível</h2>
+      <p>Aqui está o ponto crucial. As casas de apostas sabem que o público aposta por diversão, que o volume é recreativo e que a volatilidade é alta. Resultado? As margens são maiores. As linhas são mais largas. Os ajustes são agressivos. Estás a jogar contra um mercado desenhado para entretenimento, não para eficiência.</p>
+
+      <h2>6. Estrutura vs caos</h2>
+      <p>Uma abordagem estruturada de apostas exige amostra histórica consistente, motivação comparável, incentivos alinhados e contexto competitivo real. O All-Star Game não oferece nada disso. É um evento mediático — não um jogo com estrutura competitiva tradicional.</p>
+
+      <h2>7. Então nunca se deve apostar?</h2>
+      <p>Não é isso. Pode haver oportunidades pontuais em mercados específicos, ou leitura de comportamento individual. Mas isso não é estrutura — é leitura situacional de curto prazo. Quem tenta aplicar modelo regular de temporada a um evento de exibição está a forçar lógica onde ela não existe.</p>
+
+      <div class="article-opinion-box" style="border-left-color:#1a3a7c;">
+        <div class="article-opinion-label" style="color:#1a3a7c;">★ Conclusão — S. Batalha</div>
+        <p class="article-opinion-text">O All-Star Game é entretenimento. É espetáculo. É marketing. Mas não é um ambiente ideal para uma estratégia disciplinada de apostas. Se queres apostar com estrutura, procura jogos onde a vitória importa, a classificação importa, a defesa é real e os minutos são previsíveis. No All-Star, a única coisa garantida é a incerteza. E incerteza extrema raramente combina com consistência.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FULL ARTICLE MODAL: Construção de Carteira -->
+<div class="article-modal-overlay" id="article-modal-carteira" onclick="closeArticleOutside2(event)">
+  <div class="article-modal">
+    <div class="article-modal-header" style="background:#0a1a0a;">
+      <button class="article-modal-close" onclick="closeArticle('carteira')">✕</button>
+      <div class="article-modal-tag">📊 Portfolio · Free · 16 Fev 2026</div>
+      <div class="article-modal-title">Construção de Carteira:<br>Core, Hedge e Upset Exposure</div>
+      <div class="article-modal-byline">
+        <span>Por S. Batalha</span>
+        <span>·</span>
+        <span>16 Fev 2026</span>
+        <span>·</span>
+        <span>6 min leitura</span>
+      </div>
+    </div>
+    <div class="article-modal-body">
+
+      <p>A maioria dos apostadores faz isto: abre a aplicação, vê cinco jogos, escolhe três que "gosta", faz múltipla. Isto não é estratégia. É seleção isolada de eventos.</p>
+      <p>A diferença entre abordagem recreativa e abordagem estruturada está numa palavra: <strong>carteira</strong>.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:1.5rem 0;">
+        <div style="background:#e8f5e9;padding:1rem;text-align:center;">
+          <div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#2e7d32;font-weight:700;margin-bottom:.4rem;">🟢 Free</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:1rem;color:#1a1a1a;">Lista de picks</div>
+        </div>
+        <div style="background:#0a0a0a;padding:1rem;text-align:center;">
+          <div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.4rem;">★ Premium</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:1rem;color:white;">Estrutura</div>
+        </div>
+      </div>
+
+      <p>Antes de colocares qualquer aposta, pergunta: estes mercados estão correlacionados? Se o cenário macro falhar, perco tudo? Estou exposto ao mesmo tipo de risco repetidamente? Pensar globalmente é o primeiro passo para reduzir variância.</p>
+
+      <h2>1. Core — A Base da Carteira</h2>
+      <p>O Core é onde colocas o teu capital principal. Características: baixa variância, edge mensurável, alta probabilidade, contexto competitivo sólido. Exemplos típicos: Unders em primeiras mãos europeias, favoritos com diferença estrutural clara, mercados onde modelo e mercado divergem.</p>
+      <p>O Core não serve para "ficar rico". Serve para proteger a tua banca. <strong>Regra simples: 60–75% da exposição total deve estar no Core.</strong> Se o teu Core é fraco, o resto não interessa.</p>
+
+      <h2>2. Hedge — Proteção Estratégica</h2>
+      <p>Hedge não é medo. É gestão inteligente de cenários. Imagina que tens três jogos Under 2.5 numa jornada europeia. Se a noite for atípica e houver dois golos cedo em vários jogos, podes ser esmagado.</p>
+      <p>Um hedge pode ser um Over num jogo de perfil ofensivo, uma equipa favorita agressiva, ou um mercado alternativo menos correlacionado. O objetivo não é ganhar mais — é reduzir o impacto de um cenário global errado.</p>
+
+      <h2>3. Upset Exposure — Valor Controlado</h2>
+      <p>Aqui entra o risco consciente. Upsets pagam bem. Mas são, por definição, improváveis. Não se coloca 30% da banca num underdog a 3.80. Upset Exposure deve ser pequeno (5–15% da carteira), baseado em valor real e não emoção, e isolado de alta correlação.</p>
+
+      <h2 style="color:var(--accent);">⚠️ O erro clássico: Correlação invisível</h2>
+      <p>Under 2.5 Jogo A + Under 2.5 Jogo B + Under 2.5 Jogo C. Parece diversificado. Mas se houver ritmo alto nessa jornada ou tendência ofensiva inesperada — perdes tudo ao mesmo tempo. <strong>Diversificação não é número de jogos. É diversidade de cenário.</strong></p>
+
+      <h2>Exemplo de carteira (6 unidades totais)</h2>
+
+      <div style="background:var(--paper-dark);border:1px solid var(--border);margin:1rem 0;">
+        <div style="padding:.6rem 1rem;background:var(--ink);color:white;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;">Core · 4u</div>
+        <div style="padding:.75rem 1rem;border-bottom:1px dashed var(--border);font-size:.85rem;display:flex;justify-content:space-between;"><span>Under jogo europeu</span><strong>1.5u</strong></div>
+        <div style="padding:.75rem 1rem;border-bottom:1px dashed var(--border);font-size:.85rem;display:flex;justify-content:space-between;"><span>Favorito sólido</span><strong>1.5u</strong></div>
+        <div style="padding:.75rem 1rem;font-size:.85rem;display:flex;justify-content:space-between;"><span>Mercado baixa variância</span><strong>1u</strong></div>
+        <div style="padding:.6rem 1rem;background:#1a3a1a;color:white;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;">Hedge · 1u</div>
+        <div style="padding:.75rem 1rem;font-size:.85rem;display:flex;justify-content:space-between;"><span>Over jogo de ritmo alto</span><strong>1u</strong></div>
+        <div style="padding:.6rem 1rem;background:#3a1a00;color:#c9a84c;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;">Upset · 1u</div>
+        <div style="padding:.75rem 1rem;border-bottom:1px dashed var(--border);font-size:.85rem;display:flex;justify-content:space-between;"><span>Empate valor</span><strong>0.5u</strong></div>
+        <div style="padding:.75rem 1rem;font-size:.85rem;display:flex;justify-content:space-between;"><span>Underdog contextual</span><strong>0.5u</strong></div>
+      </div>
+
+      <div class="article-opinion-box" style="border-left-color:#2e7d32;">
+        <div class="article-opinion-label" style="color:#2e7d32;">★ Mentalidade — S. Batalha</div>
+        <p class="article-opinion-text">Quem aposta jogo a jogo pensa em emoção. Quem constrói carteira pensa em probabilidade agregada. Nunca exponhas mais de 5–10% da tua banca total numa única jornada. Evita múltiplas grandes com alta correlação. Define stake antes de veres odds a mexer. Se não sabes qual é o teu Core, não tens estratégia — tens opinião. Aposta com cabeça. Disciplina vence entusiasmo.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FULL ARTICLE MODAL: Fair Price vs Mercado -->
+<div class="article-modal-overlay" id="article-modal-fairprice" onclick="closeArticleOutside2(event)">
+  <div class="article-modal">
+    <div class="article-modal-header" style="background:#1a0a2a;">
+      <button class="article-modal-close" onclick="closeArticle('fairprice')">✕</button>
+      <div class="article-modal-tag">📐 Modelo · Free · 15 Fev 2026</div>
+      <div class="article-modal-title">Fair Price vs Mercado<br>— Como Medir o Edge Real</div>
+      <div class="article-modal-byline">
+        <span>Por S. Batalha</span>
+        <span>·</span>
+        <span>15 Fev 2026</span>
+        <span>·</span>
+        <span>5 min leitura</span>
+      </div>
+    </div>
+    <div class="article-modal-body">
+
+      <p>Toda a gente tem palpites. O mercado também tem uma opinião — chama-se odd. Mas a pergunta essencial é esta: <strong>a odd que estás a receber é justa?</strong></p>
+      <p>Se não sabes responder a isso, não estás a apostar. Estás a aceitar preços.</p>
+
+      <h2>O que é Fair Price?</h2>
+      <p>Fair Price (preço justo) é a odd que corresponde à probabilidade real que tu atribuis a um evento.</p>
+
+      <div style="background:var(--ink);color:var(--paper);padding:1.25rem;margin:1rem 0;">
+        <div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#555;margin-bottom:.75rem;">Exemplo · 60% probabilidade estimada</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;margin-bottom:.35rem;color:#aaa;">Fair Price = 1 / 0.60 = <span style="color:var(--gold)">1.67</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2a2a2a;margin-top:1rem;">
+          <div style="background:#111;padding:.75rem;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#777;">1.55</div>
+            <div style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#444;margin-top:.2rem;">A pagar caro</div>
+          </div>
+          <div style="background:#111;padding:.75rem;text-align:center;border:1px solid var(--gold);">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);">1.67</div>
+            <div style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#555;margin-top:.2rem;">Ponto neutro</div>
+          </div>
+          <div style="background:#0d2a0d;padding:.75rem;text-align:center;border:1px solid #2a4a2a;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#4caf50;">1.80</div>
+            <div style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#2a6a2a;margin-top:.2rem;">Edge potencial</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>O mercado não é perfeito</h2>
+      <p>As casas constroem linhas com base em modelos próprios, informação pública, movimento de dinheiro e gestão de risco. Mas o mercado também é influenciado por apostas emocionais, popularidade de equipas, narrativas mediáticas e volume recreativo.</p>
+      <p>Favoritos mediáticos tendem a ser sobrevalorizados. Underdogs pouco atrativos tendem a ser subvalorizados. Nem sempre — mas acontece. É aqui que surgem distorções.</p>
+
+      <h2>Como calcular a probabilidade implícita</h2>
+
+      <div style="background:var(--paper-dark);border:1px solid var(--border);margin:1rem 0;">
+        <div style="padding:.6rem 1rem;background:var(--ink);color:white;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;">Fórmula: Prob. implícita = 1 / odd</div>
+        <div style="padding:.75rem 1rem;border-bottom:1px dashed var(--border);font-size:.85rem;display:flex;justify-content:space-between;align-items:center;"><span>Odd 2.00</span><strong>50.0%</strong></div>
+        <div style="padding:.75rem 1rem;border-bottom:1px dashed var(--border);font-size:.85rem;display:flex;justify-content:space-between;align-items:center;"><span>Odd 1.80</span><strong>55.5%</strong></div>
+        <div style="padding:.75rem 1rem;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;"><span>Odd 2.50</span><strong>40.0%</strong></div>
+      </div>
+
+      <p>Se o mercado diz 55% e o teu modelo diz 62%, tens edge. Mas agora vem a parte importante.</p>
+
+      <h2 style="color:var(--accent);">⚠️ Nem todo o edge é jogável</h2>
+      <p>Imagina: teu modelo → 52%, mercado → 50%. Sim, existe vantagem teórica. Mas é suficiente para compensar a margem da casa, a variância e o possível erro de estimativa? Muitos apostadores confundem micro-diferenças com valor real. <strong>Edge pequeno demais pode ser ruído estatístico. Disciplina é saber quando não apostar.</strong></p>
+
+      <h2>Exemplo prático</h2>
+      <div style="background:var(--ink);color:var(--paper);padding:1.5rem;margin:1rem 0;border-left:4px solid var(--gold);">
+        <div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#555;margin-bottom:1rem;">Jogo europeu · Primeira mão</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+          <div>
+            <div style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#555;margin-bottom:.3rem;">Mercado</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:white;line-height:1;">1.75</div>
+            <div style="font-size:.72rem;color:#555;">Under 2.5 · Impl: 57%</div>
+          </div>
+          <div>
+            <div style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#555;margin-bottom:.3rem;">Teu Fair Price</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);line-height:1;">1.59</div>
+            <div style="font-size:.72rem;color:#555;">Estimas 63% · Edge +6%</div>
+          </div>
+        </div>
+        <div style="font-size:.78rem;color:#8bc34a;">✓ Receber 1.75 quando consideras justo 1.59 é margem positiva real.</div>
+      </div>
+
+      <h2>Regras práticas</h2>
+      <ul>
+        <li>Nunca apostes sem calcular a probabilidade implícita</li>
+        <li>Define sempre o teu Fair Price <em>antes</em> de ver a odd final</li>
+        <li>Evita apostar apenas porque a odd "subiu"</li>
+        <li>Regista as tuas estimativas e compara com mercado fechado</li>
+        <li>Sem número, não existe edge — existe sensação</li>
+      </ul>
+
+      <div class="article-opinion-box" style="border-left-color:#7b1fa2;">
+        <div class="article-opinion-label" style="color:#7b1fa2;">★ Conclusão — S. Batalha</div>
+        <p class="article-opinion-text">O dinheiro não está em adivinhar resultados. Está na diferença entre o que o mercado diz e o que tu consegues calcular com disciplina. Sem Fair Price, estás a seguir o mercado. Com Fair Price, estás a avaliá-lo. E nas apostas, quem avalia melhor do que aceita, sobrevive.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FULL ARTICLE MODAL: Two-Legged Logic -->
+<div class="article-modal-overlay" id="article-modal-twolegged" onclick="closeArticleOutside2(event)">
+  <div class="article-modal">
+    <div class="article-modal-header" style="background:#1a0e00;">
+      <button class="article-modal-close" onclick="closeArticle('twolegged')">✕</button>
+      <div class="article-modal-tag">🧠 Estratégia · Free · 17 Fev 2026</div>
+      <div class="article-modal-title">Two-Legged Logic:<br>Porque as Primeiras Mãos São Mercados Únicos</div>
+      <div class="article-modal-byline">
+        <span>Por S. Batalha</span>
+        <span>·</span>
+        <span>17 Fev 2026</span>
+        <span>·</span>
+        <span>5 min leitura</span>
+      </div>
+    </div>
+    <div class="article-modal-body">
+
+      <p>A maioria dos apostadores analisa uma primeira mão como se fosse um jogo isolado. Não é. É metade de um processo. E enquanto não interiorizares isso, vais continuar a aplicar lógica de campeonato a jogos que funcionam de forma completamente diferente.</p>
+
+      <h2>A mudança estrutural: já não há golos fora</h2>
+      <p>Durante anos, a regra dos golos fora criava incentivos claros: a equipa visitante tinha incentivo para marcar, um 1-1 fora podia valer ouro, e o jogo tinha assimetria táctica evidente.</p>
+      <p>Sem essa regra, o incentivo mudou radicalmente. Hoje a equipa visitante quer não perder por margem relevante. Não precisa de marcar. Precisa de sobreviver. <strong>Perceber isto é metade da vantagem.</strong></p>
+
+      <h2>O objetivo real da primeira mão</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:1rem 0;">
+        <div style="background:white;padding:1.25rem;">
+          <div style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;">Jogo de campeonato</div>
+          <div class="tactics-item" style="border:none;padding:.2rem 0;">Objetivo: <strong>Ganhar</strong></div>
+          <div class="tactics-item" style="border:none;padding:.2rem 0;">Risco: aceito</div>
+          <div class="tactics-item" style="border:none;padding:.2rem 0;">Linhas: abertas</div>
+          <div class="tactics-item" style="border:none;padding:.2rem 0;">Horizonte: 90 min</div>
+        </div>
+        <div style="background:var(--ink);padding:1.25rem;">
+          <div style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#555;margin-bottom:.75rem;">Primeira mão europeia</div>
+          <div style="font-size:.82rem;color:#aaa;padding:.2rem 0;">Objetivo: <strong style="color:var(--gold)">Sobreviver</strong></div>
+          <div style="font-size:.82rem;color:#aaa;padding:.2rem 0;">Risco: minimizado</div>
+          <div style="font-size:.82rem;color:#aaa;padding:.2rem 0;">Linhas: fechadas</div>
+          <div style="font-size:.82rem;color:#aaa;padding:.2rem 0;">Horizonte: 180 min</div>
+        </div>
+      </div>
+
+      <p>Isso altera ritmo, intensidade, gestão emocional e tomada de risco — e consequentemente altera o valor dos mercados.</p>
+
+      <h2>Porque os Under ganham relevância</h2>
+      <p>Historicamente, primeiras mãos apresentam ritmo médio mais baixo, menor exposição ofensiva, fases longas de estudo e maior prudência após primeiro golo. Se a equipa da casa marca cedo, muitas vezes não força o segundo. Se o visitante marca, fecha linhas imediatamente. Não é medo — é gestão. E gestão reduz variância.</p>
+
+      <h2 style="color:var(--accent);">⚠️ O erro comum: olhar apenas para qualidade ofensiva</h2>
+      <p>Muitos apostadores fazem isto: "Equipa A marca muito. Equipa B sofre muitos golos. Over claro." Mas ignoram contexto. Primeira mão europeia não é jornada 12 do campeonato. A intensidade defensiva aumenta porque um erro custa metade da eliminatória, um cartão vermelho pode comprometer 180 minutos, e a prioridade é estrutural, não estatística.</p>
+
+      <h2>A equipa visitante não precisa de vencer</h2>
+      <p>Este é o ponto-chave. Se uma equipa visitante estiver a perder 1-0 aos 75 minutos, pode simplesmente não arriscar tudo, não subir linhas, não desorganizar estrutura — porque sabe que decide em casa. <strong>Isso mata muitos Over tardios.</strong></p>
+
+      <h2>Mercados que ganham valor</h2>
+      <ul>
+        <li>Under 2.5 / Under 3.0</li>
+        <li>Empate</li>
+        <li>Dupla hipótese visitante</li>
+        <li>Menos golos na segunda parte (contextual)</li>
+      </ul>
+      <p>Mas atenção — não é automático. É contextual. Há exceções em jogos com desequilíbrios grandes ou quando a casa precisa de margem larga.</p>
+
+      <h2>Correlação invisível</h2>
+      <p>Se numa jornada europeia tens 6 primeiras mãos, todas equilibradas e com contexto de cautela, o cenário macro pode favorecer ritmo baixo em vários jogos simultaneamente. Quem aposta isoladamente não vê isso. Quem pensa em estrutura percebe que o padrão pode repetir-se.</p>
+
+      <div class="article-opinion-box" style="border-left-color:#c8822a;">
+        <div class="article-opinion-label" style="color:#c8822a;">★ Conclusão — S. Batalha</div>
+        <p class="article-opinion-text">Primeiras mãos são mercados únicos porque o objetivo não é vencer a qualquer custo, o risco é distribuído por 180 minutos, a equipa visitante quer sair viva, e a equipa da casa quer vantagem sem suicídio táctico. Se analisares uma primeira mão como jogo normal, estás a ignorar metade da informação relevante. E nas apostas, ignorar incentivos é ignorar valor.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" onclick="openModal()" title="Nova Publicação">+</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">NOVA PUBLICAÇÃO</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Tipo de Publicação</label>
+        <select class="form-select" onchange="changePostType(this.value)">
+          <option value="tip">Tip / Pick</option>
+          <option value="analysis">Análise Completa</option>
+          <option value="thought">Reflexão / Pensamento</option>
+          <option value="multi">Multi-Aposta</option>
+        </select>
+      </div>
+
+      <div id="tip-fields">
+        <div class="form-group">
+          <label class="form-label">Desporto</label>
+          <select class="form-select">
+            <option>⚽ Futebol</option>
+            <option>🏀 NBA / Basquetebol</option>
+            <option>🎾 Ténis</option>
+            <option>🏒 Hóquei</option>
+            <option>🥊 MMA / Boxe</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jogo / Evento</label>
+          <input type="text" class="form-input" placeholder="ex: Benfica vs Sporting">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Pick / Mercado</label>
+            <input type="text" class="form-input" placeholder="ex: Benfica -1 HC">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Odd</label>
+            <input type="number" class="form-input" placeholder="1.88" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stake (u)</label>
+            <input type="number" class="form-input" placeholder="2" step="0.5">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Título</label>
+        <input type="text" class="form-input" placeholder="Título da publicação...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Análise / Raciocínio</label>
+        <textarea class="form-textarea" placeholder="Explica o teu raciocínio, dados, contexto..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Hora do Jogo</label>
+          <input type="time" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confiança</label>
+          <select class="form-select">
+            <option>Alta ★★★</option>
+            <option>Média ★★</option>
+            <option>Baixa ★</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Categoria</label>
+          <select class="form-select">
+            <option>Tip do Dia</option>
+            <option>Análise</option>
+            <option>Value Bet</option>
+            <option>Editorial</option>
+          </select>
+        </div>
+      </div>
+      <button class="form-submit">Publicar →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA — Champions League First Legs (17–18 Fev) ──
+const tipsData = [
+  { sport: 'futebol', label: '⚽ UCL · 17 Fev', match: 'Galatasaray vs Juventus', pick: 'Under 2.5 Goals', odd: '1.70', conf: 5, note: 'Juve em modo gestão fora. Bloco baixo, transições, ninguém quer matar a eliminatória cedo.', time: '21:00', result: 'pending' },
+  { sport: 'futebol', label: '⚽ UCL · 17 Fev', match: 'Monaco vs PSG', pick: 'Under 2.5 Goals', odd: '1.75', conf: 4, note: 'PSG favoritos mas jogo de controlo. Monaco não pode perder por dois golos.', time: '21:00', result: 'pending' },
+  { sport: 'futebol', label: '⚽ UCL · 18 Fev', match: 'Club Brugge vs Atlético', pick: 'Under 2.5 Goals', odd: '1.65', conf: 5, note: 'Simeone fora = disciplina máxima. Perfil institucional, baixa variância.', time: '21:00', result: 'pending' },
+];
+
+const upcomingData = [
+  { match: 'Qarabag vs Newcastle', pick: 'Newcastle Win', odd: '1.45', time: 'Amanhã 18:45' },
+  { match: 'Olympiacos vs Leverkusen', pick: 'Draw / Under 2.5', odd: '1.80', time: 'Amanhã 21:00' },
+  { match: 'Club Brugge vs Atlético', pick: 'Under 2.5', odd: '1.65', time: 'Amanhã 21:00' },
+  { match: 'Bodø/Glimt vs Inter', pick: 'Under 2.5', odd: '1.72', time: 'Amanhã 21:00' },
+];
+
+// ── RENDER TIPS GRID ──
+function renderTipsGrid() {
+  const grid = document.getElementById('tips-grid');
+  grid.innerHTML = tipsData.map(t => `
+    <div class="tip-card">
+      <span class="tip-sport-tag ${t.sport}">${t.label}</span>
+      <div class="tip-match">${t.match}</div>
+      <div class="tip-pick">
+        <span class="tip-pick-label">Pick</span>
+        <span class="tip-pick-value">${t.pick}</span>
+      </div>
+      <div class="tip-odd">${t.odd}</div>
+      <div class="tip-confidence">
+        ${[1,2,3,4,5].map(i => `<div class="conf-dot ${i <= t.conf ? 'active' : ''}"></div>`).join('')}
+      </div>
+      <p class="tip-note">${t.note}</p>
+      <div class="tip-footer">
+        <span class="tip-time">${t.time}</span>
+        <span class="result-badge ${t.result}">${t.result === 'win' ? '✓ GANHO' : t.result === 'loss' ? '✗ PERDIDO' : '⏳ PENDENTE'}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER HERO TIPS ──
+function renderHeroTips() {
+  const container = document.getElementById('hero-tips');
+  container.innerHTML = tipsData.slice(0,2).map(t => `
+    <div style="padding:1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .2s" onmouseenter="this.style.opacity='.7'" onmouseleave="this.style.opacity='1'">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+        <div>
+          <span class="tip-sport-tag ${t.sport}" style="font-size:.55rem;padding:.15rem .5rem">${t.label}</span>
+          <div style="font-family:'DM Serif Display',serif;font-size:1rem;margin:.3rem 0;line-height:1.2">${t.match}</div>
+          <div style="font-size:.75rem;color:var(--muted)">${t.pick}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--accent);line-height:1">${t.odd}</div>
+          <span class="result-badge ${t.result}" style="font-size:.55rem">${t.result === 'win' ? '✓ GANHO' : t.result === 'loss' ? '✗' : '⏳'}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER UPCOMING ──
+function renderUpcoming() {
+  const container = document.getElementById('upcoming-tips');
+  container.innerHTML = upcomingData.map(t => `
+    <div class="mini-tip">
+      <div class="mini-tip-odd">${t.odd}</div>
+      <div class="mini-tip-info">
+        <div class="mini-tip-match">${t.match}</div>
+        <div class="mini-tip-pick">${t.pick} · ${t.time}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER TRACKER ──
+function renderTracker() {
+  const grid = document.getElementById('tracker-grid');
+  const days = ['S','T','Q','Q','S','S','D'];
+  const dayLabels = days.map(d => `<div style="text-align:center;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.3rem 0">${d}</div>`).join('');
+
+  const results = ['empty','empty','empty','win','loss','win','win','win','loss','win','win','win','loss','win','win','win','win','today','pending','pending','pending','pending','pending','pending','pending','pending','pending','pending'];
+  const dayItems = results.map((r,i) => `
+    <div class="tracker-day ${r}" title="${r !== 'empty' ? 'Dia '+(i+1) : ''}">${r !== 'empty' ? (i+1) : ''}</div>
+  `).join('');
+
+  grid.innerHTML = dayLabels + dayItems;
+}
+
+// ── ANALYSIS TOGGLE ──
+function toggleAnalysis(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.analysis-post').forEach(p => p.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+// ── MODAL ──
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+function changePostType(val) {
+  const tipFields = document.getElementById('tip-fields');
+  tipFields.style.display = val === 'thought' ? 'none' : 'block';
+}
+
+// ── DATE ──
+function updateDate() {
+  const now = new Date();
+  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+  const str = now.toLocaleDateString('pt-PT', opts);
+  document.getElementById('current-date').textContent = str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+// ── INIT ──
+renderTipsGrid();
+renderHeroTips();
+renderUpcoming();
+renderTracker();
+updateDate();
+
+// ROI bar animation on load
+setTimeout(() => {
+  const fill = document.getElementById('roi-fill');
+  if (fill) fill.style.width = '67%';
+}, 500);
+
+// ── ARTICLE MODAL ──
+function openFullArticle() {
+  document.getElementById('article-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFullArticle() {
+  document.getElementById('article-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeArticleOutside(e) {
+  if (e.target === document.getElementById('article-modal')) closeFullArticle();
+}
+
+function openArticle(id) {
+  document.getElementById('article-modal-' + id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeArticle(id) {
+  document.getElementById('article-modal-' + id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeArticleOutside2(e) {
+  if (e.target === e.currentTarget) {
+    e.currentTarget.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// ── PREMIUM UNLOCK ──
+function unlockPremium() {
+  // In production this would trigger subscription flow
+  // For demo purposes, show the content
+  unlockDemo();
+}
+
+function unlockDemo() {
+  const content = document.getElementById('premium-content');
+  const overlay = document.getElementById('paywall-overlay');
+  if (content && overlay) {
+    content.classList.remove('blurred');
+    overlay.style.display = 'none';
+    content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeFullArticle();
+    document.querySelectorAll('.article-modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+</script>
+</body>
+</html>
